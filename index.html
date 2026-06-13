@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus Rail - Premium railway booking system for Sri Lanka. Book train tickets, view schedules, and manage your journeys.">
+    <title>Nexus Rail — Premium Railway Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <i class="fa-solid fa-train-subway logo-icon"></i>
+                <span>Nexus Rail</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="nav-home" onclick="event.preventDefault(); window.scrollTo({top:0,behavior:'smooth'})">Home</a></li>
+                <li><a href="#features-section" onclick="event.preventDefault(); scrollToEl('features-section')">Features</a></li>
+                <li><a href="#about-section" onclick="event.preventDefault(); scrollToEl('about-section')">About</a></li>
+                <li><a href="#contact-section" onclick="event.preventDefault(); scrollToEl('contact-section')">Contact</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn-ghost" onclick="openModal('loginModal')"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+                <button class="btn-primary" onclick="openModal('registerModal')">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home-section">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-content text-center">
+                    <h1 class="glow-text">Travel Smarter.<br>Book Instantly.</h1>
+                    <p>Experience the future of railway travel in Sri Lanka. Real-time availability, interactive seat maps, and instant QR E-Tickets — all in one premium platform.</p>
+                </div>
+
+                <!-- CTA Box -->
+                <div class="cta-box">
+                    <h2>Ready to Book Your Journey?</h2>
+                    <p>Login or create an account to search trains, select seats, and pay securely online.</p>
+                    <div class="cta-buttons">
+                        <button class="btn-primary" onclick="openModal('loginModal')"><i class="fa-solid fa-right-to-bracket"></i> Login to Book</button>
+                        <button class="btn-neon" onclick="openModal('registerModal')"><i class="fa-solid fa-user-plus"></i> Create Free Account</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-bar mt-5">
+                    <div class="stat-item"><div class="stat-number">50K+</div><div class="stat-label">Active Travelers</div></div>
+                    <div class="stat-item"><div class="stat-number">200+</div><div class="stat-label">Daily Trains</div></div>
+                    <div class="stat-item"><div class="stat-number">99.9%</div><div class="stat-label">Uptime</div></div>
+                    <div class="stat-item"><div class="stat-number">4.8★</div><div class="stat-label">User Rating</div></div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div id="features-section" class="container mt-5 pt-5 pb-5">
+                <div class="text-center mb-5">
+                    <h2 class="glow-text" style="font-size:2rem;">Everything You Need</h2>
+                    <p class="section-subtitle mt-2">Powerful features designed to make your railway experience seamless from booking to boarding.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon cyan-bg"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                        <h3>Smart Train Search</h3>
+                        <p>Find trains instantly by route, date, and class. Compare prices and journey times side by side.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon purple-bg"><i class="fa-solid fa-couch"></i></div>
+                        <h3>Interactive Seat Maps</h3>
+                        <p>Pick your perfect seat with real-time availability maps. See window, aisle, and occupied seats visually.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon cyan-bg"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Secure Payments</h3>
+                        <p>Pay with confidence using PCI-DSS compliant gateways. Visa, Mastercard, and digital wallets supported.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon purple-bg"><i class="fa-solid fa-qrcode"></i></div>
+                        <h3>QR E-Tickets</h3>
+                        <p>Get instant boarding passes with cryptographic QR codes. Download as PDF or show from your phone.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon cyan-bg"><i class="fa-solid fa-bell"></i></div>
+                        <h3>Live Notifications</h3>
+                        <p>Stay informed with real-time SMS, Email, and Push notifications for delays and platform changes.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon purple-bg"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <h3>Booking Management</h3>
+                        <p>View history, cancel bookings, and download past tickets. Full control over your travel plans.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div id="about-section" class="container mt-5 pt-5 pb-5">
+                <div class="glass-panel about-panel" style="max-width: 800px; margin: 0 auto;">
+                    <div class="text-center mb-4">
+                        <h2 class="glow-text" style="font-size: 1.8rem;">About Nexus Rail</h2>
+                    </div>
+                    <p class="text-center text-muted" style="max-width: 650px; margin: 0 auto; line-height: 1.9; font-size: 1rem;">
+                        Nexus Rail is a next-generation railway reservation system designed for Sri Lanka's evolving transit infrastructure.
+                        Our mission is to provide a seamless, secure, and highly efficient booking experience for every traveler.
+                        By leveraging cutting-edge technology, real-time data synchronization, and a premium user interface,
+                        we ensure your journey begins long before you step on the train.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div id="contact-section" class="container mt-5 pt-5 pb-5">
+                <div class="text-center mb-5">
+                    <h2 class="glow-text" style="font-size: 1.8rem;">Get in Touch</h2>
+                    <p class="section-subtitle mt-2">Have questions or need assistance? Our support team is here to help.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="glass-panel">
+                        <form onsubmit="event.preventDefault(); showNotification('Message sent successfully!'); this.reset();">
+                            <div class="input-group mb-3">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="input-group mb-3">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="input-group mb-3" style="align-items: flex-start; padding-top: 0.85rem;">
+                                <i class="fa-regular fa-comment"></i>
+                                <textarea placeholder="Your Message" rows="4" required style="width:100%;background:transparent;border:none;color:var(--text-main);font-size:0.95rem;outline:none;resize:none;font-family:inherit;"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-100"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                        </form>
+                    </div>
+                    <div class="glass-panel">
+                        <h3 class="mb-4" style="font-size: 1.1rem;">Contact Information</h3>
+                        <div class="contact-info-card">
+                            <div class="contact-item">
+                                <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <span>123 Nexus Avenue, Colombo 01, Sri Lanka</span>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+                                <span>+94 11 234 5678</span>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <span>support@nexusrail.com</span>
+                            </div>
+                            <div class="social-links mt-3">
+                                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <div class="logo" style="cursor:default;">
+                                <i class="fa-solid fa-train-subway logo-icon"></i>
+                                <span>Nexus Rail</span>
+                            </div>
+                            <p>Premium railway booking for the modern traveler. Book, manage, and enjoy your journeys with confidence.</p>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Quick Links</h4>
+                            <ul>
+                                <li><a href="#features-section" onclick="event.preventDefault(); scrollToEl('features-section')">Features</a></li>
+                                <li><a href="#about-section" onclick="event.preventDefault(); scrollToEl('about-section')">About Us</a></li>
+                                <li><a href="#contact-section" onclick="event.preventDefault(); scrollToEl('contact-section')">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-col">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Refund Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 Nexus Rail. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <button class="close-btn" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center mb-4">
+                <div class="feature-icon cyan-bg" style="margin-bottom:1rem;"><i class="fa-solid fa-user"></i></div>
+                <h2 style="font-size:1.4rem;">Welcome Back</h2>
+                <p class="text-muted mt-1" style="font-size:0.9rem;">Sign in to continue to Nexus Rail</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group mb-3">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="input-group mb-3">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPass" placeholder="Password" required>
+                </div>
+                <div id="loginError" class="hidden" style="text-align:center;color:var(--seat-occupied);font-size:0.85rem;margin-bottom:1rem;padding:0.5rem;background:rgba(239,68,68,0.08);border-radius:6px;"><i class="fa-solid fa-circle-exclamation"></i> Invalid email or password</div>
+                <button type="submit" class="btn-primary w-100 mb-3">Login</button>
+                <div class="text-center mb-3"><span class="text-dim" style="font-size:0.85rem;">or try a demo</span></div>
+                <button type="button" class="btn-neon w-100" onclick="fillDemoAccount()" style="font-size:0.9rem;">
+                    <i class="fa-solid fa-bolt"></i> Use Demo Account
+                </button>
+                <p class="text-center mt-3" style="font-size:0.8rem;"><span class="text-dim">Auto-fills demo@nexusrail.com / password123</span></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <button class="close-btn" onclick="closeModal('registerModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center mb-4">
+                <div class="feature-icon purple-bg" style="margin-bottom:1rem;"><i class="fa-solid fa-user-plus"></i></div>
+                <h2 style="font-size:1.4rem;">Create Account</h2>
+                <p class="text-muted mt-1" style="font-size:0.9rem;">Join Nexus Rail for free</p>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group mb-3">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                </div>
+                <div class="input-group mb-3">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email Address" required>
+                </div>
+                <div class="input-group mb-3">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <input type="tel" id="regMobile" placeholder="Mobile Number (+94...)" required>
+                </div>
+                <div class="input-group mb-3">
+                    <i class="fa-regular fa-calendar"></i>
+                    <input type="date" id="regDob" required>
+                </div>
+                <div class="input-group mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="regPass" placeholder="Password (min 8 chars, mixed case, number, symbol)" required minlength="8">
+                </div>
+                <button type="submit" class="btn-primary w-100">Create Account</button>
+                <p class="text-center mt-3" style="font-size:0.82rem;"><span class="text-dim">Already have an account?</span> <a href="#" onclick="event.preventDefault();closeModal('registerModal');setTimeout(()=>openModal('loginModal'),300)" style="color:var(--cyan);text-decoration:none;">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="toast">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toastMsg">Notification message</span>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p class="mt-3 glow-text" id="loaderText">Processing...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
